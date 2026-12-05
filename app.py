@@ -5612,7 +5612,7 @@ async def api_register(request):
     users[u] = {
         "password": _hash_password(p),
         "is_admin": False,
-        "credits": 9999999,
+        "credits": 4,
         "guilds": [],
         "created": time.time(),
     }
