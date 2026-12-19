@@ -3,5 +3,5 @@ pycryptodome
 httpx
 protobuf-decoder
 google-play-scraper
-protobuf
+protobuf>=6.30.0
 requests
