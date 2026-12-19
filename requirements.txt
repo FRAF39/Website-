@@ -1,7 +1,10 @@
 aiohttp
-pycryptodome
 httpx
-protobuf-decoder
-google-play-scraper
-protobuf
 requests
+pycryptodome
+protobuf
+protobuf-decoder
+colorama
+google-play-scraper
+urllib3
+uvloop>=0.19.0; platform_system == "Linux" and platform_machine == "x86_64"
