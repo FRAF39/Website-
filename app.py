@@ -97,7 +97,7 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "JXE")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "PSK@1K")
 
 # Battle Royale Configuration (Strictly BR Mode)
 BR_MODE_ID = 1
@@ -452,7 +452,7 @@ def load_users() -> dict:
     if not os.path.exists(USERS_FILE):
         default_users = {
             "admin": {
-                "password": PSK@1K.sha256(ADMIN_PASSWORD.encode()).hexdigest(),
+                "password": hashlib.sha256(ADMIN_PASSWORD.encode()).hexdigest(),
                 "is_admin": True,
                 "credits": 999999,
                 "guilds": [],
