@@ -44,7 +44,7 @@ else:
             resource.setrlimit(resource.RLIMIT_NOFILE, (_target_fd, _hard_fd))
     except Exception:
         pass
-    if not _IS_TERMUX:
+    if not _IS_TERMUX and os.environ.get("JXE_USE_UVLOOP", "0") == "1":
         try:
             import uvloop
             if "uvloop" not in type(asyncio.get_event_loop_policy()).__module__:
@@ -387,6 +387,17 @@ br_engine.set_bot_state(bot_state)
 
 # ==================== GLORY PERSISTENCE ====================
 _glory_memo: Optional[int] = None
+
+
+def load_accounts() -> list:
+    if not os.path.exists(ACCOUNTS_FILE):
+        return []
+    try:
+        with open(ACCOUNTS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
 
 
 def _load_glory() -> int:
@@ -3935,8 +3946,11 @@ async def main():
     print_info(f"Live Console     : http://localhost:{WEB_PORT}/index")
     print_info(f"Admin Panel      : http://localhost:{WEB_PORT}/admin-panel")
 
-    # Autoload active squad files
-    existing_teams = load_all_team_files()
+    # Autoload active squad files (hosting-safe env toggle)
+    _auto_start = os.environ.get("AUTO_START_TEAMS", "1").strip().lower() not in ("0", "false", "no", "off")
+    existing_teams = load_all_team_files() if _auto_start else []
+    if not _auto_start:
+        print_info("AUTO_START_TEAMS=0 -> skipping squad autoload at startup.")
     if existing_teams:
         print_info(f"Auto-loading {len(existing_teams)} active squad teams from {TEAMS_DIR}...")
         for team in existing_teams:
