@@ -14,7 +14,7 @@ RUN pip install --upgrade pip && \
         colorama==0.4.6 \
         google-play-scraper==1.2.4 \
         urllib3==2.2.1 \
-        protobuf-decoder==0.3.0
+        
 
 ENV PORT=8080
 
